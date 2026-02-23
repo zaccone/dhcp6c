@@ -1,0 +1,23 @@
+kea:
+  url: "http://127.0.0.1:8000/"
+  service: "dhcp6"
+  timeout_seconds: 10
+managed_tag: "dhcp6c-kea-bridge"
+state_file: "/var/lib/dhcp6c-kea-bridge/state.json"
+interfaces:
+  ppp0:
+    pools:
+      - name: "lan0"
+        subnet_id: 1001
+        delegated_prefix_index: 0
+        child_prefix_len: 60
+        child_index: 0
+        delegated_len: 64
+        interface: "br0"
+      - name: "lan1"
+        subnet_id: 1002
+        delegated_prefix_index: 0
+        child_prefix_len: 60
+        child_index: 1
+        delegated_len: 64
+        interface: "br1"
